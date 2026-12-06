@@ -1,0 +1,151 @@
+@base = http://localhost:3000
+
+### Healthcheck
+GET {{base}}/api/health
+
+### =====================================================================
+### AUTENTICAÇÃO
+### =====================================================================
+
+### Registrar um cliente
+POST {{base}}/api/auth/registrar
+Content-Type: application/json
+
+{
+  "email": "cliente@exemplo.com",
+  "senha": "senha123",
+  "perfil": "cliente",
+  "nome": "Carla Dias",
+  "cpf": "333.333.333-33",
+  "rg": "MG-33.333.333",
+  "endereco": "Rua C, 300",
+  "profissao": "Designer",
+  "vinculos": [
+    { "entidadeEmpregadora": "Agência Z", "rendimento": 5000 }
+  ]
+}
+
+### Registrar um agente (banco)
+POST {{base}}/api/auth/registrar
+Content-Type: application/json
+
+{
+  "email": "agente@exemplo.com",
+  "senha": "senha123",
+  "perfil": "agente",
+  "tipoAgente": "banco",
+  "razaoSocial": "Banco Gamma S.A.",
+  "cnpj": "22.222.222/0001-22",
+  "enderecoAgente": "Av. Norte, 900"
+}
+
+### Login (cria a sessão; o cookie é mantido automaticamente pelo REST Client)
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "ana@exemplo.com", "senha": "senha123" }
+
+### Usuário autenticado
+GET {{base}}/api/auth/eu
+
+### Logout
+POST {{base}}/api/auth/logout
+
+### =====================================================================
+### CLIENTES (CRUD)
+### =====================================================================
+
+### Listar clientes
+GET {{base}}/api/clientes
+
+### Obter cliente
+GET {{base}}/api/clientes/COLE_ID_CLIENTE
+
+### Atualizar cliente
+PUT {{base}}/api/clientes/COLE_ID_CLIENTE
+Content-Type: application/json
+
+{ "profissao": "Designer Sênior" }
+
+### Excluir cliente
+DELETE {{base}}/api/clientes/COLE_ID_CLIENTE
+
+### =====================================================================
+### AGENTES (CRUD)
+### =====================================================================
+
+### Listar agentes
+GET {{base}}/api/agentes
+
+### =====================================================================
+### AUTOMÓVEIS (CRUD)
+### =====================================================================
+
+### Listar automóveis
+GET {{base}}/api/automoveis
+
+### Criar automóvel (proprietário empresa)
+POST {{base}}/api/automoveis
+Content-Type: application/json
+
+{
+  "marca": "Toyota",
+  "modelo": "Corolla",
+  "ano": 2023,
+  "placa": "MNO1P23",
+  "matricula": "VEH-0100",
+  "proprietario": { "tipo": "empresa", "nome": "Locadora Beta Ltda" }
+}
+
+### =====================================================================
+### PEDIDOS DE ALUGUEL
+### =====================================================================
+
+### Criar pedido (logado como CLIENTE). Cole um id de automóvel real.
+POST {{base}}/api/pedidos
+Content-Type: application/json
+
+{
+  "automovel": "COLE_ID_AUTOMOVEL",
+  "periodo": { "inicio": "2026-02-01", "fim": "2026-02-10" }
+}
+
+### Listar meus pedidos (cliente) / todos (agente)
+GET {{base}}/api/pedidos
+
+### Consultar status/detalhe de um pedido
+GET {{base}}/api/pedidos/COLE_ID_PEDIDO
+
+### Cancelar meu pedido (cliente)
+POST {{base}}/api/pedidos/COLE_ID_PEDIDO/cancelar
+
+### =====================================================================
+### AVALIAÇÃO FINANCEIRA (logado como AGENTE)
+### =====================================================================
+
+### Avaliar pedido (aprovado ou reprovado)
+POST {{base}}/api/pedidos/COLE_ID_PEDIDO/avaliar
+Content-Type: application/json
+
+{ "parecer": "aprovado", "observacao": "Renda compatível com o período solicitado." }
+
+### Colocar pedido aprovado em execução de contrato
+POST {{base}}/api/pedidos/COLE_ID_PEDIDO/executar
+
+### =====================================================================
+### CONTRATO DE CRÉDITO (logado como AGENTE do tipo BANCO)
+### =====================================================================
+
+### Criar contrato de crédito para um pedido
+POST {{base}}/api/contratos
+Content-Type: application/json
+
+{
+  "pedido": "COLE_ID_PEDIDO",
+  "valorFinanciado": 12000,
+  "prazoMeses": 24,
+  "situacao": "ativo"
+}
+
+### Listar contratos
+GET {{base}}/api/contratos

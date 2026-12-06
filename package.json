@@ -1,0 +1,19 @@
+{
+  "name": "sistema-aluguel-automoveis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema web para gestão de pedidos de aluguel de automóveis (Node.js + Express + Mongoose + MongoDB, arquitetura MVC).",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mongoose": "^8.12.1"
+  }
+}

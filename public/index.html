@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locadora — Aluguel de Automóveis</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/estilo.css" />
+
+  <!-- React, ReactDOM e Babel via CDN (JSX sem passo de build) -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Helpers de API, definidos antes do React/Babel para garantir disponibilidade. -->
+  <script>
+    window.Lib = {
+      async api(metodo, caminho, corpo) {
+        const resp = await fetch(caminho, {
+          method: metodo,
+          headers: corpo ? { 'Content-Type': 'application/json' } : {},
+          credentials: 'include',
+          body: corpo ? JSON.stringify(corpo) : undefined
+        });
+        let dados = null;
+        try { dados = await resp.json(); } catch (e) {}
+        if (!resp.ok) throw new Error((dados && dados.erro) || ('Erro ' + resp.status));
+        return dados;
+      },
+      rotuloStatus: {
+        em_analise: 'Em análise',
+        aprovado: 'Aprovado',
+        reprovado: 'Reprovado',
+        cancelado: 'Cancelado',
+        contrato_em_execucao: 'Em execução'
+      },
+      formatarData(iso) {
+        if (!iso) return '\u2014';
+        return new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+      }
+    };
+  </script>
+
+  <!-- Componentes de UI e páginas (JSX transpilado no navegador).
+       A ordem importa: dependências antes de quem as usa. -->
+  <script type="text/babel" src="/componentes/ui.jsx"></script>
+  <script type="text/babel" src="/pages/Login.jsx"></script>
+  <script type="text/babel" src="/pages/Cliente.jsx"></script>
+  <script type="text/babel" src="/pages/Agente.jsx"></script>
+
+  <!-- Principal (entrypoint), fora da pasta pages -->
+  <script type="text/babel" src="/app.jsx"></script>
+</body>
+</html>
